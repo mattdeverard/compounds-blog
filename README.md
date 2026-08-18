@@ -6,7 +6,7 @@ This repository is a standalone static site. Content is file-based, design lives
 
 ## Commands
 
-- `npm install` installs the locked dependency graph.
+- `npm ci` installs the locked dependency graph.
 - `npm run dev` starts the local Vite server.
 - `npm run build` type-checks, builds the app, and runs static artifact generation.
 - `npm run preview` serves the production build locally.
@@ -18,10 +18,10 @@ This repository is a standalone static site. Content is file-based, design lives
 
 ## Content Workflow
 
-Blog posts live in the source tree as Markdown/MDX content with typed frontmatter. The app owns presentation, metadata, and reusable components; authors should be able to add or update posts without touching layout code.
+Blog posts live in `src/blog/posts/` as Markdown/MDX content with typed JSON frontmatter. Register a new post in `src/blog/posts.ts`, run `npm run validate`, then push to `main`.
 
-Future content tasks add the production post loader, RSS, sitemap, canonical URLs, Open Graph metadata, reusable diagrams, callouts, and evidence-graph visuals.
+The app owns presentation, metadata, and reusable components. The postbuild step generates static HTML fallbacks, RSS, sitemap, canonical URLs, Open Graph/Twitter metadata, and Article structured data from the same content files.
 
 ## Hosting
 
-The site is designed for GitHub Pages with `blog.compounds.dev` configured as the custom domain. Deployment is static and reproducible from the committed lockfile.
+The site is designed for GitHub Pages with `blog.compounds.dev` configured as the custom domain via `public/CNAME`. Deployment is static and reproducible from the committed lockfile.
