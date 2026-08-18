@@ -694,6 +694,10 @@ async function loadBlogData() {
     appType: 'custom',
     configFile: path.join(PROJECT_ROOT, 'vite.config.ts'),
     logLevel: 'silent',
+    optimizeDeps: {
+      include: [],
+      noDiscovery: true,
+    },
     root: PROJECT_ROOT,
     server: { middlewareMode: true },
   });

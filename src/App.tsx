@@ -1,14 +1,27 @@
 import './styles.css';
 
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+
+import { BlogIndex } from './blog/BlogIndex';
+import { BlogNotFound } from './blog/BlogNotFound';
+import { BlogPostPage } from './blog/BlogPostPage';
+
+export function BlogApp() {
+  return (
+    <Routes>
+      <Route element={<BlogIndex />} path="/" />
+      <Route element={<BlogIndex />} path="/blog" />
+      <Route element={<BlogPostPage />} path="/:slug" />
+      <Route element={<BlogPostPage />} path="/blog/:slug" />
+      <Route element={<BlogNotFound />} path="*" />
+    </Routes>
+  );
+}
+
 export function App() {
   return (
-    <main className="site-shell">
-      <p className="eyebrow">Compounds</p>
-      <h1>The canonical Compounds blog is taking shape.</h1>
-      <p>
-        Long-form writing on coding agents, deterministic evidence graphs, and grounded
-        software engineering will live here.
-      </p>
-    </main>
+    <BrowserRouter>
+      <BlogApp />
+    </BrowserRouter>
   );
 }
