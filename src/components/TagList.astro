@@ -1,0 +1,12 @@
+---
+interface Props {
+  label?: string;
+  tags: readonly string[];
+}
+
+const { label = 'Article tags', tags } = Astro.props;
+---
+
+<ul aria-label={label} class="tag-list">
+  {tags.map(tag => <li class="tag">{tag}</li>)}
+</ul>

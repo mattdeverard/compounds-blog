@@ -1,0 +1,103 @@
+---
+title: Why Grep Is Not a Code Intelligence Strategy
+slug: why-grep-is-not-a-code-intelligence-strategy
+description: 'Grep and glob context gathering are brittle for coding agents. Real code intelligence needs structured symbol, call, import, route, test, ownership, and blast-radius edges.'
+date: 2026-08-14
+authorId: compounds
+tags:
+  - Code Intelligence
+  - Static Analysis
+  - Symbol Graphs
+  - Call Graphs
+  - Impact Analysis
+category: Program Analysis
+status: published
+---
+
+## Grep is a useful tool, not a strategy
+
+Grep is one of the best tools in a developer's hands. It is fast, honest, and refreshingly literal. When a human knows what they are looking for, grep is often the shortest path to the relevant file.
+
+That does not make grep a sufficient code intelligence strategy for agents.
+
+The difference is intent. A developer uses grep as one move inside a larger mental model of the system. An agent harness often uses grep as the mental model. It searches strings, stuffs snippets into a prompt, and asks the model to infer the structure that the harness never built.
+
+That is backwards. The harness should give the model structure, not make the model hallucinate it.
+
+## Text search loses the edges
+
+Code intelligence is not a pile of matching lines. It is a set of relationships. Some of those relationships happen to contain the same words; many do not.
+
+```ts
+export const createProjectMutation = mutationOptions({
+  mutationFn: api.projects.create,
+  onSuccess: invalidateProjectLists,
+});
+```
+
+A text search for `createProject` may find this. It may not connect the mutation to the route that serves it, the schema that validates it, the generated client that calls it, the test that mocks it, or the permission that gates it. Those are not keyword matches. They are edges.
+
+The brittle part of grep-driven context gathering is not that it finds nothing. It often finds too much and too little at the same time: a noisy set of lexical matches with no guarantee that the important structural relationships are present.
+
+## Agents need typed evidence
+
+A coding agent making a change should be able to ask for evidence in typed forms:
+
+- symbols defined by this file
+- callers of this function
+- imports reachable from this module
+- routes that expose this behavior
+- tests that assert this contract
+- owners for the affected paths
+- generated files derived from this schema
+- deployment surfaces touched by this package
+
+Those questions should not require a language model to scan arbitrary snippets and reconstruct a graph in its latent space. They should be first-class queries against an extracted codebase graph.
+
+```text
+impact(ProjectCreateInput)
+  schema -> generated_types
+  generated_types -> api_client
+  api_client -> useCreateProjectMutation
+  mutation -> CreateProjectButton
+  schema -> create_project_route
+  route -> create_project_service
+  service -> project_repository
+  service -> createProject.test.ts
+```
+
+Once those edges exist, the agent can spend its reasoning budget on judgment: is the change local, cross-cutting, risky, under-tested, or blocked by an ownership boundary?
+
+## The false comfort of "just gather more context"
+
+A common answer to brittle agent behavior is to increase context volume. Search more paths. Include more files. Add neighboring directories. Pull in every file that mentions the same noun.
+
+That sometimes helps, but it is not a principled solution. More text does not become structured evidence by weight. It can also bury the decisive fact under adjacent but irrelevant snippets.
+
+The agent needs the right context, and "right" is a graph question:
+
+| Need                | Grep gives               | Evidence graph gives       |
+| ------------------- | ------------------------ | -------------------------- |
+| Who calls this?     | Matching text            | Resolved call/import edges |
+| What should I test? | Files with similar names | Test-to-symbol evidence    |
+| Is this public?     | Route-like strings       | Route-to-handler mapping   |
+| Who owns it?        | Directory hints          | Ownership edges            |
+| What else breaks?   | Lexical neighbors        | Blast-radius traversal     |
+
+The issue is not that grep is bad. The issue is that grep is untyped. It cannot distinguish a doc mention from an import, a mock from production code, or an obsolete fixture from a tested behavior contract without additional analysis.
+
+## Program analysis is agent infrastructure
+
+Program analysis often sounds academic, as if it belongs only to compilers, verification systems, or security scanners. For coding agents, it is operational plumbing.
+
+Agents need symbol tables, dependency graphs, route maps, schema edges, generated-artifact lineage, ownership metadata, and test coverage links. Some of this can come from parsers and type checkers. Some comes from build systems. Some comes from conventions encoded by the repo. Some comes from runtime traces. The important move is to normalize it into a graph the agent can query.
+
+That is how the harness stops being a prompt wrapper and starts becoming code intelligence infrastructure.
+
+## Keep grep, demote it
+
+Grep still belongs in the toolbox. It is excellent for recall, anomaly hunting, migration sweeps, and human-driven investigation. But it should be a fallback and a supporting signal, not the substrate.
+
+The question for an agent platform is not "can it search files?" The question is "can it preserve the relationships that make code changes safe?"
+
+When the answer is no, the system asks the model to guess. When the answer is yes, the model can reason from evidence.

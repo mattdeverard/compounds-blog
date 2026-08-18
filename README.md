@@ -2,13 +2,13 @@
 
 Canonical long-form publishing for Compounds at `blog.compounds.dev`.
 
-This repository is a standalone static site. Content is file-based, design lives in the React app, and builds produce static assets suitable for GitHub Pages. There is no database, CMS, server runtime, or paywalled publishing platform.
+This repository is a standalone Astro + MDX static site. Content is file-based, design lives in Astro layouts/components, and builds produce static assets suitable for GitHub Pages. There is no database, CMS, server runtime, or paywalled publishing platform.
 
 ## Commands
 
 - `npm ci` installs the locked dependency graph.
-- `npm run dev` starts the local Vite server.
-- `npm run build` type-checks, builds the app, and runs static artifact generation.
+- `npm run dev` starts the local Astro server.
+- `npm run build` type-checks and builds the static site.
 - `npm run preview` serves the production build locally.
 - `npm run lint` checks code quality.
 - `npm run typecheck` checks TypeScript.
@@ -18,9 +18,11 @@ This repository is a standalone static site. Content is file-based, design lives
 
 ## Content Workflow
 
-Blog posts live in `src/blog/posts/` as Markdown/MDX content with typed JSON frontmatter. Register a new post in `src/blog/posts.ts`, run `npm run validate`, then push to `main`.
+Blog posts live in `src/content/posts/` as Markdown/MDX content with typed YAML frontmatter. Add a new `.mdx` file, run `npm run validate`, then push to `main`.
 
-The app owns presentation, metadata, and reusable components. The artifact generation step emits static HTML fallbacks, RSS, sitemap, canonical URLs, Open Graph/Twitter metadata, and Article structured data from the same content files.
+Astro owns presentation, metadata, and reusable MDX components. The build emits static HTML, RSS, sitemap entries, canonical URLs, Open Graph/Twitter metadata, and Article structured data from the same content files.
+
+Reusable MDX components live in `src/components/`. Use them only when a post needs richer technical presentation, such as callouts, edge maps, expandable walkthroughs, or evidence graph visualizations. Plain Markdown remains the default authoring path.
 
 ## Hosting
 

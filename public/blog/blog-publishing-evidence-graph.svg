@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840" role="img" aria-labelledby="title desc">
   <title id="title">Compounds blog publishing evidence graph</title>
-  <desc id="desc">A graph showing how a Compounds MDX post becomes routes, SEO metadata, RSS, sitemap, and static HTML artifacts.</desc>
+  <desc id="desc">A graph showing how a Compounds MDX post becomes validated content, routes, SEO metadata, RSS, sitemap, and static HTML artifacts.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f8fafc"/>
@@ -32,7 +32,7 @@
   </defs>
   <rect width="1440" height="840" rx="36" fill="url(#bg)"/>
   <text class="title" x="86" y="74">A blog post is small. The evidence graph is still real.</text>
-  <text class="subtitle" x="86" y="108">Compounds treats content, routes, metadata, feeds, and generated artifacts as connected facts.</text>
+  <text class="subtitle" x="86" y="108">Compounds treats content, routes, metadata, feeds, and static artifacts as connected facts.</text>
 
   <g filter="url(#soft)">
     <rect x="72" y="152" width="1296" height="602" rx="28" fill="#ffffff" opacity="0.94"/>
@@ -49,30 +49,30 @@
   <g>
     <rect class="nodeStrong" x="150" y="266" width="256" height="108" rx="22"/>
     <text class="nodeTitle" x="278" y="306">MDX post</text>
-    <text class="nodeSub" x="278" y="334">posts/*.mdx</text>
+    <text class="nodeSub" x="278" y="334">content/posts/*.mdx</text>
     <text class="nodeSub" x="278" y="356">frontmatter + body</text>
   </g>
   <g>
     <rect class="node" x="522" y="266" width="256" height="108" rx="22"/>
-    <text class="nodeTitle" x="650" y="306">Raw imports</text>
-    <text class="nodeSub" x="650" y="334">posts.ts</text>
-    <text class="nodeSub" x="650" y="356">source edge</text>
+    <text class="nodeTitle" x="650" y="306">Content collection</text>
+    <text class="nodeSub" x="650" y="334">content.config.ts</text>
+    <text class="nodeSub" x="650" y="356">typed schema edge</text>
   </g>
   <g>
     <rect class="nodeWarm" x="888" y="266" width="256" height="108" rx="22"/>
-    <text class="nodeTitle" x="1016" y="306">Content parser</text>
-    <text class="nodeSub" x="1016" y="334">blogContent.ts</text>
-    <text class="nodeSub" x="1016" y="356">slug, tags, toc</text>
+    <text class="nodeTitle" x="1016" y="306">Astro render</text>
+    <text class="nodeSub" x="1016" y="334">render(post)</text>
+    <text class="nodeSub" x="1016" y="356">body + headings</text>
   </g>
   <g>
     <rect class="nodeRose" x="786" y="440" width="256" height="108" rx="22"/>
     <text class="nodeTitle" x="914" y="480">Article route</text>
-    <text class="nodeSub" x="914" y="508">BlogPostPage.tsx</text>
+    <text class="nodeSub" x="914" y="508">[slug]/index.astro</text>
     <text class="nodeSub" x="914" y="530">rendered page</text>
   </g>
   <g>
     <rect class="node" x="948" y="590" width="256" height="108" rx="22"/>
-    <text class="nodeTitle" x="1076" y="630">Static artifacts</text>
+    <text class="nodeTitle" x="1076" y="630">Static output</text>
     <text class="nodeSub" x="1076" y="658">rss.xml + sitemap.xml</text>
     <text class="nodeSub" x="1076" y="680">pre-rendered html</text>
   </g>
@@ -83,8 +83,8 @@
     <text class="nodeSub" x="500" y="644">content and route smoke</text>
   </g>
 
-  <text class="edge" x="406" y="238">imported_by</text>
-  <text class="edge" x="792" y="236">parsed_by</text>
+  <text class="edge" x="406" y="238">validated_by</text>
+  <text class="edge" x="792" y="236">rendered_by</text>
   <text class="edge" x="698" y="464">rendered_by</text>
   <text class="edge" x="1100" y="452">emits</text>
   <text class="edge" x="836" y="628">verified_before</text>

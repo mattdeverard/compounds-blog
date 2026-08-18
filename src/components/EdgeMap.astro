@@ -1,0 +1,19 @@
+---
+interface Props {
+  caption?: string;
+  edges: readonly string[];
+  title: string;
+}
+
+const { caption, edges, title } = Astro.props;
+---
+
+<figure class="edge-map">
+  <figcaption>
+    <strong>{title}</strong>
+    {caption ? <span>{caption}</span> : null}
+  </figcaption>
+  <ol>
+    {edges.map(edge => <li>{edge}</li>)}
+  </ol>
+</figure>

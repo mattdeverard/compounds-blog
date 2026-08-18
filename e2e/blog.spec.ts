@@ -2,16 +2,14 @@ import { expect, test, type Page } from '@playwright/test';
 
 function collectPageErrors(page: Page) {
   const pageErrors: Error[] = [];
-  page.on('pageerror', error => pageErrors.push(error));
+  page.on('pageerror', (error) => pageErrors.push(error));
 
   return pageErrors;
 }
 
 async function expectNoHorizontalOverflow(page: Page) {
   await expect
-    .poll(() =>
-      page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
-    )
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
     .toBe(true);
 }
 
@@ -34,10 +32,17 @@ test('reader can browse the blog index and open the featured article', async ({
     path: screenshotPath(testInfo.project.name, 'blog-index-01.png'),
   });
 
-  await page.getByRole('link', { name: /Graph Engineering Is Pointing at the Wrong Graph/ }).click();
+  await page
+    .getByRole('link', { name: /Graph Engineering Is Pointing at the Wrong Graph/ })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Graph Engineering Is Pointing at the Wrong Graph' }),
   ).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await page.screenshot({
+    fullPage: true,
+    path: screenshotPath(testInfo.project.name, 'blog-article-02.png'),
+  });
 
   if (isMobile) {
     await expect(
@@ -52,14 +57,10 @@ test('reader can browse the blog index and open the featured article', async ({
   }
 
   await expectNoHorizontalOverflow(page);
-  await page.screenshot({
-    fullPage: true,
-    path: screenshotPath(testInfo.project.name, 'blog-article-02.png'),
-  });
 
   expect(
     pageErrors,
-    `JS errors on page: ${pageErrors.map(error => error.message).join(', ')}`,
+    `JS errors on page: ${pageErrors.map((error) => error.message).join(', ')}`,
   ).toHaveLength(0);
 });
 
@@ -89,7 +90,7 @@ test('mobile layout has no horizontal overflow and supports /blog routes', async
 
   expect(
     pageErrors,
-    `JS errors on page: ${pageErrors.map(error => error.message).join(', ')}`,
+    `JS errors on page: ${pageErrors.map((error) => error.message).join(', ')}`,
   ).toHaveLength(0);
 });
 
@@ -103,6 +104,6 @@ test('unknown routes show the not-found state', async ({ page }) => {
 
   expect(
     pageErrors,
-    `JS errors on page: ${pageErrors.map(error => error.message).join(', ')}`,
+    `JS errors on page: ${pageErrors.map((error) => error.message).join(', ')}`,
   ).toHaveLength(0);
 });

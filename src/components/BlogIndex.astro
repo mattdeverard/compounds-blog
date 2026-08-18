@@ -1,0 +1,133 @@
+---
+import type { BlogPostEntry } from '../lib/blog';
+
+import PostMeta from './PostMeta.astro';
+import TagList from './TagList.astro';
+import { BLOG_AUTHORS } from '../lib/authors';
+import { BLOG_DESCRIPTION, POSITIONING_LINE, getFeaturedPost, getPostPath } from '../lib/blog';
+import { BLOG_CATEGORIES } from '../lib/taxonomy';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  posts: readonly BlogPostEntry[];
+}
+
+const { posts } = Astro.props;
+const featuredPost = getFeaturedPost(posts) ?? posts[0];
+const remainingPosts = featuredPost
+  ? posts.filter(post => post.data.slug !== featuredPost.data.slug)
+  : posts;
+const [author] = Object.values(BLOG_AUTHORS);
+const topicCounts = BLOG_CATEGORIES.map(category => ({
+  category,
+  count: posts.filter(post => post.data.category === category || post.data.tags.includes(category))
+    .length,
+}));
+
+function topicId(topic: string): string {
+  return `topic-${topic.toLowerCase().replace(/\s+/g, '-')}`;
+}
+---
+
+<BaseLayout
+  canonicalPath="/"
+  description={BLOG_DESCRIPTION}
+  title="Compounds Blog | Evidence graphs for coding agents"
+>
+  <section class="index-intro">
+    <div class="index-intro__grid">
+      <div>
+        <p class="eyebrow">Codebase evidence graphs</p>
+        <h1>Compounds Blog</h1>
+        <p class="intro-copy">
+          Long-form technical writing on coding agents, graph engineering, deterministic code
+          analysis, and the infrastructure that keeps model-written code grounded.
+        </p>
+        <p class="positioning-line">{POSITIONING_LINE}</p>
+      </div>
+
+      <aside class="author-panel" aria-label="Author profile">
+        <p class="panel-label">Author</p>
+        <h2>{author.name}</h2>
+        <p>{author.bio}</p>
+        <a href={author.url}>{author.role}</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="content-section">
+    {
+      featuredPost ? (
+        <article class="featured-article">
+          <div class="featured-article__meta">
+            <span class="label">Featured</span>
+            <PostMeta post={featuredPost} />
+          </div>
+          <h2>
+            <a href={getPostPath(featuredPost.data.slug)}>{featuredPost.data.title}</a>
+          </h2>
+          <p>{featuredPost.data.description}</p>
+          <TagList tags={featuredPost.data.tags} />
+        </article>
+      ) : null
+    }
+
+    <nav aria-label="Blog topics" class="topics-nav">
+      <h2>Topics</h2>
+      <ul>
+        {
+          topicCounts.map(topic => (
+            <li>
+              <a
+                aria-label={`${topic.category}: ${topic.count} ${
+                  topic.count === 1 ? 'article' : 'articles'
+                }`}
+                href={`#${topicId(topic.category)}`}
+              >
+                {topic.category}
+                <span>{topic.count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="index-columns">
+      <section aria-labelledby="latest-articles">
+        <h2 id="latest-articles">Latest articles</h2>
+        <div class="post-list">
+          {
+            remainingPosts.map(post => (
+              <article class="post-row">
+                <div class="post-row__body">
+                  <PostMeta post={post} />
+                  <h2>
+                    <a href={getPostPath(post.data.slug)}>{post.data.title}</a>
+                  </h2>
+                  <p>{post.data.description}</p>
+                </div>
+                <TagList tags={post.data.tags} />
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <aside class="topic-counts" aria-label="Topic counts">
+        {
+          topicCounts.map(topic => (
+            <section id={topicId(topic.category)}>
+              <h3>{topic.category}</h3>
+              <p>
+                {topic.count === 0
+                  ? 'No published essays yet.'
+                  : `${topic.count} published ${topic.count === 1 ? 'essay' : 'essays'}.`}
+              </p>
+            </section>
+          ))
+        }
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

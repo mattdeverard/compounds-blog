@@ -1,0 +1,28 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: readonly Heading[];
+}
+
+const items = Astro.props.headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+  items.length > 0 ? (
+    <nav aria-label="Article contents" class="toc">
+      <p class="toc__title">Contents</p>
+      <ol class="toc__list">
+        {items.map(heading => (
+          <li class:list={['toc__item', heading.depth === 3 && 'toc__item--nested']}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  ) : null
+}

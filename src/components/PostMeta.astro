@@ -1,0 +1,18 @@
+---
+import type { BlogPostEntry } from '../lib/blog';
+
+import { getBlogAuthor } from '../lib/authors';
+import { formatPostDate } from '../lib/format';
+
+interface Props {
+  post: BlogPostEntry;
+}
+
+const { post } = Astro.props;
+const author = getBlogAuthor(post.data.authorId);
+---
+
+<div class="post-meta">
+  <time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time>
+  <span>{author.name}</span>
+</div>

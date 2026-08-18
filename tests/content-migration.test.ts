@@ -2,9 +2,9 @@ import { access, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const expectedPostFiles = [
+  'deterministic-substrate-for-agentic-software-engineering.mdx',
   'graph-engineering-is-pointing-at-the-wrong-graph.mdx',
-  'program-analysis-for-everyone.mdx',
-  'the-future-of-coding-agents.mdx',
+  'why-grep-is-not-a-code-intelligence-strategy.mdx',
 ];
 
 const expectedTitles = [
@@ -14,7 +14,7 @@ const expectedTitles = [
 ];
 
 const projectRoot = process.cwd();
-const postsDirectory = join(projectRoot, 'src/blog/posts');
+const postsDirectory = join(projectRoot, 'src/content/posts');
 const assetsDirectory = join(projectRoot, 'public/blog');
 
 type PostFrontmatter = {
@@ -33,14 +33,45 @@ function parseFrontmatter(source: string): PostFrontmatter {
   const frontmatterMatch = /^---\n([\s\S]*?)\n---/.exec(source);
 
   if (!frontmatterMatch) {
-    throw new Error('Post is missing JSON frontmatter.');
+    throw new Error('Post is missing YAML frontmatter.');
   }
 
-  return JSON.parse(frontmatterMatch[1]) as PostFrontmatter;
+  const frontmatter: Record<string, string | string[]> = {};
+  let activeArrayKey: string | undefined;
+
+  for (const line of frontmatterMatch[1].split('\n')) {
+    const arrayItemMatch = /^\s+-\s+(.+)$/.exec(line);
+
+    if (arrayItemMatch && activeArrayKey) {
+      const currentValue = frontmatter[activeArrayKey];
+      frontmatter[activeArrayKey] = [
+        ...(Array.isArray(currentValue) ? currentValue : []),
+        stripQuotes(arrayItemMatch[1]),
+      ];
+      continue;
+    }
+
+    const keyMatch = /^([A-Za-z][A-Za-z0-9]*):(?:\s*(.*))?$/.exec(line);
+
+    if (!keyMatch) {
+      activeArrayKey = undefined;
+      continue;
+    }
+
+    const [, key, rawValue] = keyMatch;
+    activeArrayKey = rawValue ? undefined : key;
+    frontmatter[key] = rawValue ? stripQuotes(rawValue) : [];
+  }
+
+  return frontmatter as PostFrontmatter;
+}
+
+function stripQuotes(value: string): string {
+  return value.trim().replace(/^"|"$/g, '');
 }
 
 function extractMarkdownImages(source: string) {
-  return [...source.matchAll(/!\[([^\]]+)]\(([^)]+)\)/g)].map(match => ({
+  return [...source.matchAll(/!\[([^\]]+)]\(([^)]+)\)/g)].map((match) => ({
     alt: match[1],
     src: match[2],
   }));
@@ -63,15 +94,18 @@ describe('migrated blog content', () => {
 
   it('keeps parseable frontmatter for every post', async () => {
     const posts = await Promise.all(
-      expectedPostFiles.map(async fileName => {
+      expectedPostFiles.map(async (fileName) => {
         const source = await readFile(join(postsDirectory, fileName), 'utf8');
         return parseFrontmatter(source);
       }),
     );
 
-    expect(posts.map(post => post.title).sort()).toEqual(expectedTitles.sort());
-    posts.forEach(post => {
+    expect(posts.map((post) => post.title).sort()).toEqual(expectedTitles.sort());
+    posts.forEach((post) => {
       expect(post.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(`${post.slug}.mdx`).toBe(
+        expectedPostFiles.find((fileName) => fileName === `${post.slug}.mdx`),
+      );
       expect(post.description).not.toHaveLength(0);
       expect(post.authorId).toBe('compounds');
       expect(post.tags.length).toBeGreaterThan(0);

@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+
+import BlogIndex from '../components/BlogIndex.astro';
+import { getPublishedPosts } from '../lib/blog';
+
+const posts = getPublishedPosts(await getCollection('posts'));
+---
+
+<BlogIndex posts={posts} />

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.astro/
 coverage/
 playwright-report/
 test-results/
@@ -7,3 +8,7 @@ e2e/screenshots/*.png
 .DS_Store
 *.local
 *.log
+
+# Compounds local session data
+.codex/
+.compounds/
