@@ -20,7 +20,7 @@ This repository is a standalone static site. Content is file-based, design lives
 
 Blog posts live in `src/blog/posts/` as Markdown/MDX content with typed JSON frontmatter. Register a new post in `src/blog/posts.ts`, run `npm run validate`, then push to `main`.
 
-The app owns presentation, metadata, and reusable components. The postbuild step generates static HTML fallbacks, RSS, sitemap, canonical URLs, Open Graph/Twitter metadata, and Article structured data from the same content files.
+The app owns presentation, metadata, and reusable components. The artifact generation step emits static HTML fallbacks, RSS, sitemap, canonical URLs, Open Graph/Twitter metadata, and Article structured data from the same content files.
 
 ## Hosting
 

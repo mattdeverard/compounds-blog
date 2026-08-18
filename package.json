@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && vite build && npm run postbuild",
-    "postbuild": "node scripts/generate-static-artifacts.mjs",
+    "build": "tsc -b && vite build && npm run generate:artifacts",
+    "generate:artifacts": "node scripts/generate-static-artifacts.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
