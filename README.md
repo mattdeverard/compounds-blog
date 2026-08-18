@@ -20,6 +20,8 @@ This repository is a standalone Astro + MDX static site. Content is file-based, 
 
 Blog posts live in `src/content/posts/` as Markdown/MDX content with typed YAML frontmatter. Add a new `.mdx` file, run `npm run validate`, then push to `main`.
 
+Use the house voice guide in `docs/voice.md` before drafting or revising posts.
+
 Astro owns presentation, metadata, and reusable MDX components. The build emits static HTML, RSS, sitemap entries, canonical URLs, Open Graph/Twitter metadata, and Article structured data from the same content files.
 
 Reusable MDX components live in `src/components/`. Use them only when a post needs richer technical presentation, such as callouts, edge maps, expandable walkthroughs, or evidence graph visualizations. Plain Markdown remains the default authoring path.
