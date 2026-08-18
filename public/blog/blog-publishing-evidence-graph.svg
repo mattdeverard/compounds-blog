@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840" role="img" aria-labelledby="title desc">
+  <title id="title">Compounds blog publishing evidence graph</title>
+  <desc id="desc">A graph showing how a Compounds MDX post becomes routes, SEO metadata, RSS, sitemap, and static HTML artifacts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.55" stop-color="#eef7f5"/>
+      <stop offset="1" stop-color="#f5f1ea"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto">
+      <path d="M1 1 L12 6.5 L1 12 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow2" markerWidth="13" markerHeight="13" refX="11" refY="6.5" orient="auto">
+      <path d="M1 1 L12 6.5 L1 12 Z" fill="#be123c"/>
+    </marker>
+    <style>
+      .title { fill: #0f172a; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 36px; font-weight: 800; }
+      .subtitle { fill: #475569; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 19px; font-weight: 500; }
+      .node { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .nodeStrong { fill: #f0fdfa; stroke: #0f766e; stroke-width: 3; }
+      .nodeWarm { fill: #fff7ed; stroke: #b45309; stroke-width: 3; }
+      .nodeRose { fill: #fff1f2; stroke: #be123c; stroke-width: 3; }
+      .nodeTitle { fill: #0f172a; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 20px; font-weight: 800; text-anchor: middle; }
+      .nodeSub { fill: #475569; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; font-weight: 700; text-anchor: middle; }
+      .edge { fill: #334155; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; font-weight: 800; }
+      .pill { fill: #ffffff; stroke: #d6dde4; stroke-width: 1.5; }
+      .pillText { fill: #334155; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 15px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1440" height="840" rx="36" fill="url(#bg)"/>
+  <text class="title" x="86" y="74">A blog post is small. The evidence graph is still real.</text>
+  <text class="subtitle" x="86" y="108">Compounds treats content, routes, metadata, feeds, and generated artifacts as connected facts.</text>
+
+  <g filter="url(#soft)">
+    <rect x="72" y="152" width="1296" height="602" rx="28" fill="#ffffff" opacity="0.94"/>
+  </g>
+
+  <path d="M278 320 C404 214 526 218 650 320" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M650 320 C764 230 900 230 1016 320" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M650 320 C708 432 800 480 914 494" fill="none" stroke="#be123c" stroke-width="4" marker-end="url(#arrow2)"/>
+  <path d="M1016 320 C1084 410 1104 492 1076 590" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M914 494 C956 568 1000 604 1076 590" fill="none" stroke="#be123c" stroke-width="4" marker-end="url(#arrow2)"/>
+  <path d="M278 320 C286 468 354 568 500 608" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M500 608 C650 688 826 684 1076 590" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect class="nodeStrong" x="150" y="266" width="256" height="108" rx="22"/>
+    <text class="nodeTitle" x="278" y="306">MDX post</text>
+    <text class="nodeSub" x="278" y="334">posts/*.mdx</text>
+    <text class="nodeSub" x="278" y="356">frontmatter + body</text>
+  </g>
+  <g>
+    <rect class="node" x="522" y="266" width="256" height="108" rx="22"/>
+    <text class="nodeTitle" x="650" y="306">Raw imports</text>
+    <text class="nodeSub" x="650" y="334">posts.ts</text>
+    <text class="nodeSub" x="650" y="356">source edge</text>
+  </g>
+  <g>
+    <rect class="nodeWarm" x="888" y="266" width="256" height="108" rx="22"/>
+    <text class="nodeTitle" x="1016" y="306">Content parser</text>
+    <text class="nodeSub" x="1016" y="334">blogContent.ts</text>
+    <text class="nodeSub" x="1016" y="356">slug, tags, toc</text>
+  </g>
+  <g>
+    <rect class="nodeRose" x="786" y="440" width="256" height="108" rx="22"/>
+    <text class="nodeTitle" x="914" y="480">Article route</text>
+    <text class="nodeSub" x="914" y="508">BlogPostPage.tsx</text>
+    <text class="nodeSub" x="914" y="530">rendered page</text>
+  </g>
+  <g>
+    <rect class="node" x="948" y="590" width="256" height="108" rx="22"/>
+    <text class="nodeTitle" x="1076" y="630">Static artifacts</text>
+    <text class="nodeSub" x="1076" y="658">rss.xml + sitemap.xml</text>
+    <text class="nodeSub" x="1076" y="680">pre-rendered html</text>
+  </g>
+  <g>
+    <rect class="node" x="372" y="554" width="256" height="108" rx="22"/>
+    <text class="nodeTitle" x="500" y="594">Verification</text>
+    <text class="nodeSub" x="500" y="622">vitest + playwright</text>
+    <text class="nodeSub" x="500" y="644">content and route smoke</text>
+  </g>
+
+  <text class="edge" x="406" y="238">imported_by</text>
+  <text class="edge" x="792" y="236">parsed_by</text>
+  <text class="edge" x="698" y="464">rendered_by</text>
+  <text class="edge" x="1100" y="452">emits</text>
+  <text class="edge" x="836" y="628">verified_before</text>
+  <text class="edge" x="300" y="482">covered_by</text>
+
+  <g>
+    <rect class="pill" x="126" y="700" width="234" height="34" rx="17"/>
+    <text class="pillText" x="146" y="723">deterministic edges first</text>
+    <rect class="pill" x="382" y="700" width="232" height="34" rx="17"/>
+    <text class="pillText" x="402" y="723">models reason over facts</text>
+    <rect class="pill" x="636" y="700" width="240" height="34" rx="17"/>
+    <text class="pillText" x="656" y="723">tests verify the output</text>
+  </g>
+</svg>

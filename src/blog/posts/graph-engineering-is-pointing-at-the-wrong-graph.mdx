@@ -1,0 +1,177 @@
+---
+{
+  "title": "Graph Engineering Is Pointing at the Wrong Graph",
+  "slug": "graph-engineering-is-pointing-at-the-wrong-graph",
+  "description": "The graph-engineering conversation is useful, but coding agents need a deeper graph: deterministic codebase evidence made of symbols, calls, routes, tests, owners, and blast radius.",
+  "date": "2026-08-17",
+  "authorId": "compounds",
+  "tags": ["Graph Engineering", "Evidence Graphs", "Deterministic Analysis", "Coding Agents", "Program Analysis"],
+  "category": "Graph Engineering",
+  "status": "published",
+  "featured": true,
+  "image": "https://blog.compounds.dev/blog/workflow-vs-evidence-graph.svg"
+}
+---
+
+## The graph everyone can see
+
+Graph engineering is having a moment because it gives agent builders a better shape than the old single-loop story. Instead of one model spinning until it is done, we draw nodes for planning, retrieval, editing, evaluation, review, and human approval. Edges move state from one step to the next. The picture is useful because it makes agent behavior less mystical.
+
+That is a real improvement. [LangChain's recent graph-engineering essay](https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph) frames graphs as a practical way to build reliable agent systems. [Anthropic's agent workflow taxonomy](https://www.anthropic.com/engineering/building-effective-agents) makes a similar point in more general terms: prompt chaining, routing, parallelization, orchestrator-workers, and evaluator-optimizer loops are patterns for controlling work.
+
+But for coding agents, that visible graph is only the outer graph. It tells the agent system who works next. It does not tell the agent what is true about the codebase.
+
+![A workflow graph routes work between agent steps, while an evidence graph grounds the agent in codebase facts like routes, symbols, calls, tests, owners, and artifacts.](/blog/workflow-vs-evidence-graph.svg)
+
+The distinction matters because software work fails less often from a missing box in the orchestration diagram than from a missing edge in the codebase. The agent found one file but missed the caller. It changed a service but missed the route. It updated a schema but missed the generated client. It ran a nearby test but missed the test that actually exercises the behavior.
+
+Those are not workflow failures. They are evidence failures.
+
+> The future of coding agents is not bigger swarms. It is agents grounded in deterministic evidence graphs extracted from the codebase.
+
+## The deeper graph is already in the repository
+
+When we say "graph," we do not mean a decorative diagram. We mean nodes and edges that the system can use.
+
+A node might be a file, function, class, route, test, schema, generated artifact, permission, owner, deployment target, or product requirement. An edge is a named relationship between two nodes:
+
+- this file imports that module
+- this route reaches that handler
+- this function calls that function
+- this schema generates that client type
+- this test covers that symbol
+- this path belongs to that owner
+- this change affects that deployment surface
+
+Some edges are obvious to a parser. Some require type resolution. Some come from build config, test metadata, route declarations, ownership files, design docs, or previous workflow decisions. The important point is that they are not invented at the moment the model needs them. They are extracted, typed, and carried forward as evidence.
+
+That is the part of graph engineering that feels under-discussed in the current conversation. We keep drawing the graph of agents. For software engineering, the more valuable graph is often the graph underneath the agents.
+
+## A small example from this blog
+
+This blog is intentionally boring software. Posts live as `.mdx` files. The app imports them as raw text. A parser reads the frontmatter. React routes render index and article pages. A postbuild script emits static HTML, RSS, sitemap entries, and metadata.
+
+Even in that small surface, there is a graph:
+
+![A concrete evidence graph for the Compounds blog pipeline: an MDX post flows through raw imports, metadata parsing, routes, SEO, RSS, sitemap, and static artifact generation.](/blog/blog-publishing-evidence-graph.svg)
+
+The code path is not complicated, but it still has useful edges:
+
+```ts
+import graphEngineeringWrongGraph from './posts/graph-engineering-is-pointing-at-the-wrong-graph.mdx?raw';
+
+export const rawBlogPosts: string[] = [graphEngineeringWrongGraph];
+```
+
+That raw import is an edge from a source file to a content artifact. Then `blogContent.ts` parses the metadata, validates the slug and taxonomy, calculates reading time, and extracts the table of contents. `BlogPostPage.tsx` resolves the slug from the route and renders the article. `BlogSeo.tsx` writes canonical, Open Graph, Twitter, RSS, and article structured-data metadata. `generate-blog-artifacts.mjs` turns the same post into static output that GitHub Pages, Firebase, or any boring static host can serve.
+
+A grep-driven agent can stumble through that by searching for file names and reading snippets. A graph-grounded agent can ask better questions:
+
+- Which published posts reference this image?
+- Which slugs must remain stable because canonical URLs depend on them?
+- Which generated artifacts should change after this edit?
+- Which tests assert the launch content and featured-post behavior?
+- Which files form the blast radius of a new blog asset?
+
+Those are not huge enterprise questions. They are normal codebase questions. The benefit of an evidence graph is that the system does not need to rediscover them from scratch every time.
+
+## Grep is useful, but it is not a strategy
+
+Grep is one of the best tools ever made for developers. The problem is not grep. The problem is asking a language model to reconstruct a codebase map from grep results, glob lists, and partial file reads.
+
+Grep answers string questions. It does not know that a route reaches a handler through a framework convention. It does not know that a generated file should not be edited directly. It does not know that `archiveProject` is exported through a barrel file and consumed by a UI mutation hook under a different name. It does not know which tests are evidence and which tests are just nearby.
+
+A native agent harness that mostly has `grep`, `glob`, and `read_file` can look impressively busy. It can search, summarize, edit, and test. But the context-gathering step is still brittle because the agent is building the graph in its head. That works until it misses one non-obvious edge.
+
+The better division of labor is simple:
+
+- deterministic tools extract edges
+- language models explain, rank, and act over those edges
+- tests and build systems verify the resulting claims
+
+This is close to the shape emerging around parser-driven systems. WalnutAI has described a pipeline where `tree-sitter` builds syntax structure and call edges before the model reasons over them. Joern's [code property graph documentation](https://docs.joern.io/code-property-graph/) and the [CPG schema](https://cpg.joern.io/) point at the older, deeper program-analysis version of the same idea: code can be represented as typed nodes and edge-labeled relationships that tools can query.
+
+The Compounds view is not that every coding agent needs a PhD-level static analyzer before it can change a button label. It is that the agent should not be forced to guess the edges that ordinary tools can prove.
+
+## Workflow graphs still matter
+
+The outer graph is not wrong. It is just not enough.
+
+A workflow graph is still the right place to model handoffs, retries, review gates, tool permissions, human approval, and long-running jobs. It answers operational questions:
+
+- What step is running?
+- What failed?
+- What should retry?
+- What requires approval?
+- Which model or tool should handle this part?
+
+Those are real concerns. Production agents need that structure.
+
+But if the workflow graph is the only graph, the system can become very organized while still being ungrounded. A planner can hand work to a coder. A coder can hand work to a reviewer. A reviewer can hand work to a test runner. Each node can produce confident prose. None of that guarantees the system found the actual dependency path.
+
+The deeper graph answers different questions:
+
+- What code facts are known before the model speaks?
+- Which relationships were extracted by deterministic analysis?
+- Which edges are inferred and need confirmation?
+- What evidence supports the selected context?
+- What changed downstream?
+
+That is where confidence becomes less theatrical.
+
+## Determinism changes the agent's job
+
+If an agent has no codebase graph, it has to be a detective every time. It searches, reads, guesses, and keeps a mental map in the conversation. The longer the task runs, the more that map can drift.
+
+If the agent has an evidence graph, its job changes. It can start from a grounded neighborhood:
+
+```text
+Post(graph-engineering-is-pointing-at-the-wrong-graph)
+  -> imported_by posts.ts
+  -> parsed_by blogContent.ts
+  -> rendered_by BlogPostPage.tsx
+  -> described_by BlogSeo.tsx
+  -> emitted_by generate-blog-artifacts.mjs
+  -> verified_by blogContent.test.ts
+  -> smoked_by blog.spec.ts
+```
+
+The model still matters. It can decide whether the post is clear, whether the argument is fair, whether the diagram supports the thesis, whether the example is too technical, and whether the validation is sufficient. Those are reasoning tasks.
+
+But the model should not have to invent the import edge, route edge, metadata edge, or test edge. Those should come from the substrate.
+
+## What this means for graph engineering
+
+The phrase "graph engineering" can go two ways.
+
+One path treats graph engineering as agent choreography: how to split work, route work, and coordinate work across nodes. That path is useful, especially for agent operations.
+
+The other path treats graph engineering as evidence engineering: how to extract, preserve, and query the structure that already exists inside software systems. That path is more important for coding agents because codebases are already graph-shaped. The graph is not a metaphor. It is sitting in imports, calls, routes, schemas, tests, packages, ownership boundaries, and deployment maps.
+
+The most useful agent systems will need both:
+
+- a workflow graph to coordinate the work
+- an evidence graph to ground the work
+
+The mistake is confusing the first for the second.
+
+## A practical test
+
+Here is the practical test I care about: before a coding agent edits a file, can it explain the evidence neighborhood around that file without pretending the model discovered it by vibes?
+
+For a serious change, it should be able to say:
+
+- These symbols are involved.
+- These callers reach them.
+- These routes expose them.
+- These tests cover them.
+- These generated artifacts depend on them.
+- These owners usually review them.
+- These downstream surfaces are in the blast radius.
+- These edges are proven, and these are only inferred.
+
+That is a different bar than "the agent searched the repo." It is also a different bar than "the agent workflow has a planner and a critic."
+
+The coding-agent stack that wins will not be the one with the most ornate swarm diagram. It will be the one that makes the repository legible to the model before asking the model to act.
+
+Workflow graphs tell agents where to go next. Evidence graphs tell agents what is true.

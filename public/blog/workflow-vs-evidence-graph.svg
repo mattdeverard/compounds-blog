@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840" role="img" aria-labelledby="title desc">
+  <title id="title">Workflow graph versus evidence graph</title>
+  <desc id="desc">A comparison between an agent workflow graph and a codebase evidence graph with typed nodes and edges.</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfcfd"/>
+      <stop offset="1" stop-color="#eef3f5"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <marker id="arrow-teal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-rose" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#be123c"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#b45309"/>
+    </marker>
+    <style>
+      .label { fill: #0f172a; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 34px; font-weight: 700; }
+      .sub { fill: #475569; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 500; }
+      .node { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .nodeText { fill: #0f172a; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 21px; font-weight: 700; text-anchor: middle; }
+      .smallText { fill: #475569; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; font-weight: 600; text-anchor: middle; }
+      .edgeLabel { fill: #334155; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 14px; font-weight: 700; }
+      .caption { fill: #334155; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 18px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1440" height="840" rx="36" fill="url(#page)"/>
+  <path d="M0 118 H1440" stroke="#dbe4e8" stroke-width="1"/>
+  <text class="label" x="96" y="72">The graph on top routes work. The graph underneath grounds truth.</text>
+  <text class="sub" x="96" y="102">For coding agents, orchestration is necessary. Codebase evidence is the missing substrate.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="162" width="590" height="574" rx="22" fill="#ffffff"/>
+    <rect x="778" y="162" width="590" height="574" rx="22" fill="#ffffff"/>
+  </g>
+
+  <text class="label" x="116" y="224">Workflow graph</text>
+  <text class="sub" x="116" y="254">Nodes are agent steps. Edges move control.</text>
+  <text class="label" x="822" y="224">Evidence graph</text>
+  <text class="sub" x="822" y="254">Nodes are code facts. Edges carry provenance.</text>
+
+  <g>
+    <path d="M196 390 C260 332 316 332 378 390" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow-teal)"/>
+    <path d="M434 390 C496 332 552 332 600 390" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow-teal)"/>
+    <path d="M600 460 C540 532 468 540 414 478" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#arrow-amber)"/>
+    <path d="M378 460 C318 532 246 540 196 478" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#arrow-amber)"/>
+    <rect class="node" x="128" y="368" width="136" height="92" rx="18"/>
+    <text class="nodeText" x="196" y="405">Plan</text>
+    <text class="smallText" x="196" y="432">intent</text>
+    <rect class="node" x="310" y="368" width="136" height="92" rx="18"/>
+    <text class="nodeText" x="378" y="405">Search</text>
+    <text class="smallText" x="378" y="432">context</text>
+    <rect class="node" x="532" y="368" width="136" height="92" rx="18"/>
+    <text class="nodeText" x="600" y="405">Edit</text>
+    <text class="smallText" x="600" y="432">patch</text>
+    <rect class="node" x="310" y="538" width="136" height="92" rx="18"/>
+    <text class="nodeText" x="378" y="575">Review</text>
+    <text class="smallText" x="378" y="602">gate</text>
+    <text class="edgeLabel" x="276" y="336">next step</text>
+    <text class="edgeLabel" x="500" y="336">handoff</text>
+    <text class="edgeLabel" x="476" y="552">retry</text>
+  </g>
+
+  <g>
+    <path d="M1038 320 L1164 384" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow-teal)"/>
+    <path d="M1038 320 L930 414" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow-teal)"/>
+    <path d="M930 414 L1034 520" fill="none" stroke="#be123c" stroke-width="4" marker-end="url(#arrow-rose)"/>
+    <path d="M1164 384 L1034 520" fill="none" stroke="#be123c" stroke-width="4" marker-end="url(#arrow-rose)"/>
+    <path d="M1164 384 L1260 506" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#arrow-amber)"/>
+    <path d="M1034 520 L930 610" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow-teal)"/>
+    <path d="M1034 520 L1188 620" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#arrow-amber)"/>
+    <circle class="node" cx="1038" cy="320" r="58"/>
+    <text class="nodeText" x="1038" y="314">Route</text>
+    <text class="smallText" x="1038" y="342">public</text>
+    <circle class="node" cx="1164" cy="384" r="58"/>
+    <text class="nodeText" x="1164" y="378">Handler</text>
+    <text class="smallText" x="1164" y="406">entry</text>
+    <circle class="node" cx="930" cy="414" r="58"/>
+    <text class="nodeText" x="930" y="408">Symbol</text>
+    <text class="smallText" x="930" y="436">typed</text>
+    <circle class="node" cx="1034" cy="520" r="58"/>
+    <text class="nodeText" x="1034" y="514">Test</text>
+    <text class="smallText" x="1034" y="542">evidence</text>
+    <circle class="node" cx="1260" cy="506" r="58"/>
+    <text class="nodeText" x="1260" y="500">Owner</text>
+    <text class="smallText" x="1260" y="528">review</text>
+    <circle class="node" cx="930" cy="610" r="58"/>
+    <text class="nodeText" x="930" y="604">Artifact</text>
+    <text class="smallText" x="930" y="632">generated</text>
+    <circle class="node" cx="1188" cy="620" r="58"/>
+    <text class="nodeText" x="1188" y="614">Deploy</text>
+    <text class="smallText" x="1188" y="642">surface</text>
+    <text class="edgeLabel" x="1108" y="334">reaches</text>
+    <text class="edgeLabel" x="948" y="354">imports</text>
+    <text class="edgeLabel" x="982" y="468">covered_by</text>
+    <text class="edgeLabel" x="1196" y="454">owned_by</text>
+    <text class="edgeLabel" x="956" y="584">emits</text>
+    <text class="edgeLabel" x="1118" y="584">ships_to</text>
+  </g>
+
+  <rect x="116" y="668" width="502" height="36" rx="18" fill="#f1f5f9"/>
+  <text class="caption" x="138" y="692">Good for coordination, retries, and approvals.</text>
+  <rect x="822" y="668" width="502" height="36" rx="18" fill="#ecfdf5"/>
+  <text class="caption" x="844" y="692">Good for context, impact, and grounded edits.</text>
+</svg>
